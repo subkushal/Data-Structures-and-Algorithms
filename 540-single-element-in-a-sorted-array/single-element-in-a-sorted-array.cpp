@@ -26,44 +26,78 @@
 //     }
 // };
 
-// Another brute force 
+// // Another brute force 
+// class Solution {
+// public:
+//     int singleNonDuplicate(vector<int>& nums) {
+
+//         int n = nums.size();
+
+//         // If array contains only one element
+//         if(n == 1) {
+//             return nums[0];
+//         }
+
+//         for(int i = 0; i < n; i++) {
+
+//             // Check first element
+//             if(i == 0) {
+//                 if(nums[i] != nums[i + 1]) {
+//                     return nums[i];
+//                 }
+//             }
+
+//             // Check last element
+//             else if(i == n - 1) {
+//                 if(nums[i] != nums[i - 1]) {
+//                     return nums[i];
+//                 }
+//             }
+
+//             // Check middle elements
+//             else {
+//                 if(nums[i] != nums[i - 1] &&
+//                    nums[i] != nums[i + 1]) {
+
+//                     return nums[i];
+//                 }
+//             }
+//         }
+
+//         return -1;
+//     }
+// };
+
+// Optimal solution
 class Solution {
 public:
     int singleNonDuplicate(vector<int>& nums) {
 
-        int n = nums.size();
+        int low = 0;
+        int high = nums.size() - 1;
 
-        // If array contains only one element
-        if(n == 1) {
-            return nums[0];
-        }
+        while(low < high) {
 
-        for(int i = 0; i < n; i++) {
+            int mid = low + (high - low) / 2;
 
-            // Check first element
-            if(i == 0) {
-                if(nums[i] != nums[i + 1]) {
-                    return nums[i];
-                }
+            // Make mid even
+            if(mid % 2 == 1) {
+                mid--;
             }
 
-            // Check last element
-            else if(i == n - 1) {
-                if(nums[i] != nums[i - 1]) {
-                    return nums[i];
-                }
-            }
+            // Check whether the pair is correct
+            if(nums[mid] == nums[mid + 1]) {
 
-            // Check middle elements
+                // Single element is on the right
+                low = mid + 2;
+            }
             else {
-                if(nums[i] != nums[i - 1] &&
-                   nums[i] != nums[i + 1]) {
 
-                    return nums[i];
-                }
+                // Single element is on the left
+                high = mid;
             }
         }
 
-        return -1;
+        return nums[low];
     }
 };
